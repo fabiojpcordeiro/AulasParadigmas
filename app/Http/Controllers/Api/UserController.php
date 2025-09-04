@@ -13,9 +13,9 @@ class UserController extends Controller
     //instanciando o $userService para poder se conectar
     public function __construct(private UserService $userService){}
 
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(['data' => $this->userService->index()]);
+        return response()->json(['data' => $this->userService->index($request->all())]);
     }
 
 
@@ -45,6 +45,6 @@ class UserController extends Controller
 
     public function destroy(string $id)
     {
-        //
+        $this->userService->destroy($id);
     }
 }
