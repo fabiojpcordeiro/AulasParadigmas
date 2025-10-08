@@ -3,20 +3,16 @@
 namespace App\Http\Services;
 
 use App\Http\Repositories\UserRepository;
-use App\Models\User;
+use App\Interfaces\Service;
 
-    class UserService{
+class UserService
+{
 
-        public function __construct(private UserRepository $userRepository)
-        {   
-        }
-        public function index(array $data){
-            return $this->userRepository->index($data);
-        }
-        public function store(array $data){
-            return $this->userRepository->store($data);
-        }
-        public function destroy($id){
-            $this->userRepository->destroy($id);
-        }
+    public function __construct(private UserRepository $userRepository) {}
+    
+    public function index(array $data)
+    {
+        return $this->userRepository->index($data);
     }
+    
+}

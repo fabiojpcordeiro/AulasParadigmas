@@ -1,9 +1,11 @@
 <?php
 
     namespace App\Http\Repositories;
-    use App\Models\User;
+
+use App\Interfaces\Repository;
+use App\Models\User;
     
-    class UserRepository
+    class UserRepository implements Repository
     {
         public function __construct(private User $model){}
 
@@ -16,19 +18,22 @@
                 if (isset($data['email'])){
                     $query->where("email" , $data["email"]);
                 }   
-
             })->get();
         }
+
         public function store(array $data){
-            return $this->model->create([
-                'name' => $data['name'],
-                'email'=> $data['email'],
-                'password'=> bcrypt($data['password'])
-            ]);
+            return $this->model->create();
         }
 
         public function show(string $id){
             return $this->model->findOrFail($id);
+        }
+
+        public function update(array $data, string $id){
+
+            $user = $this->show($id);
+            $user->update($data);
+            return $user->fresh();  //fresh() dá um delay para atualizar os dados
         }
 
         public function destroy(string $id){
